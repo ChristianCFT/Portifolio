@@ -28,6 +28,9 @@ section h2{
 }
 
 .btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     background-color: var(--clr-primary);
     width: fit-content;
 
@@ -201,6 +204,10 @@ header nav a{
 }
 
 .base-list > li{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background-color: var(--clr-primary);
     color: var(--clr-black);
 
@@ -217,10 +224,19 @@ header nav a{
     gap: 20px;
 }
 
+.conhecimentos-list > li{
+    width: 72px;
+    height: 72px;
+}
+
+.conhecimentos-list > li > img{
+    width: 72px;
+}
+
 /* Contato */
 #contato{
     gap: 3rem;
-    padding: 4rem;
+    padding: 1.5rem;
 }
 
 #contato > h2{
