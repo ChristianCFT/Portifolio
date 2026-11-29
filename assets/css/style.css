@@ -1,5 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
 /* Setup de utilidades */
 
 :root{
@@ -8,13 +14,20 @@
     --clr-white:#EEF2F5;
 
     font-family: 'Poppins', Helvetica, sans-serif;
-    font-size: 14.px;
+    font-size: 14px;
     line-height: 18px;
-
 }
+
+.bg-black{
+    background-color: var(--clr-black);
+}
+
 section{
     display: flex;
     flex-direction: column;
+    width: 100%;
+    max-width: 1180px;
+    margin-inline:auto;
 
     padding: 2rem 1.5rem;
 }
@@ -41,7 +54,7 @@ section h2{
     color: var(--clr-black);
     text-decoration: none;
 
-    transition: transform 150ms
+    transition: transform 150ms;
 }
 
 .btn:hover {
@@ -64,7 +77,9 @@ header{
     background-color: var(--clr-black);
     color: var(--clr-white);
 
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    max-width: 1180px;
+    margin: 0 auto;
 }
 
 header h1{
@@ -73,7 +88,7 @@ header h1{
 }
 
 header nav{
-    display: flex;
+    display: none;
     align-items: center;
     gap: 1.5rem;
 }
@@ -83,6 +98,12 @@ header nav a{
     font-size: 16px;
     font-weight: 500;
     text-decoration: none;
+}
+
+@media screen and (min-width: 1024px){
+    header nav{
+        display: flex;
+    }
 }
 
 /* Home */
@@ -120,6 +141,10 @@ header nav a{
     opacity: 0.3;
 }
 
+#home > img{
+    display: none;
+}
+
 .home-heading > h1{
     font-size: 24px;
     line-height: 150%;
@@ -134,22 +159,71 @@ header nav a{
     margin: 0;
 }
 
+@media screen and (min-width: 1024px){
+    #home{
+        flex-direction: row;
+        align-items: center;
+    }
+
+    #home > img{
+        display: block;
+        width: 444px;
+        height: 444px;
+    }
+
+    .home-cta::before{
+        background: none;
+    }
+}
+
 /* Sobre */
 
 #sobre{
     gap: 1rem;
-    background-color: var(--clr-black);
     color: var(--clr-white);
 }
 
-#sobre > img{
-    border-radius: 4px;
+.mobile-sobre img{
+    border-radius: 12px;
+    width: 100%;
+}
+
+.desktop-sobre img{
+    max-width: 460px;
+    border-radius: 12px;
 }
 
 .sobre-links{
     display: flex;
     width: 100%;
     gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.desktop-sobre{
+    display: none;
+}
+
+.sobre-left{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-right: 2rem;
+}
+
+@media screen and (min-width: 1024px) {
+    .mobile-sobre{
+        display: none;
+    }
+
+    .desktop-sobre{
+        display: flex;
+        grid-area: 92px;
+    }
+
+    .desktop-sobre h2{
+        margin: 0;
+    }
 }
 
 /* Projetos */
@@ -159,6 +233,7 @@ header nav a{
 .cards-wrapper{
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 1rem;
 }
 .card{
@@ -166,16 +241,32 @@ header nav a{
     color: var(--clr-white);
     padding: 1.25rem;
     border-radius: 4px;
+    max-width: 250px;
 }
 
 .card > img{
     width: 100%;
     border-radius: 5px;
+    aspect-ratio: 4 / 3;
+    object-fit: 5px;
 }
 
 .card > h3{
     font-weight: 18px;
     font-weight: 500;
+}
+
+@media screen and (min-width: 1024px) {
+    #projetos{
+        align-items: center;
+    }
+
+    .cards-wrapper{
+        flex-direction: row;
+        justify-content: center;
+        align-items: stretch;
+        flex-wrap: wrap;
+    }
 }
 
 /* Serviços e conhecimentos */
@@ -184,7 +275,6 @@ header nav a{
     flex-direction: column;
     gap: 40px;
 
-    background-color: var(--clr-black);
     color: var(--clr-white);
 }
 
@@ -227,10 +317,27 @@ header nav a{
 .conhecimentos-list > li{
     width: 72px;
     height: 72px;
+    padding: 0;
 }
 
 .conhecimentos-list > li > img{
-    width: 72px;
+    width: 52px;
+}
+
+@media screen and (min-width: 1024px){
+    #servico{
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    #servico > div{
+        flex-basis: 50%;
+    }
+
+    .servicos-list > li{
+        justify-content: flex-start;
+    }
 }
 
 /* Contato */
@@ -268,12 +375,18 @@ header nav a{
     font-size: 18px;
     font-weight: 500;
     text-transform: uppercase;
-    font-style: normal
+    font-style: normal;
 }
 
 #contato > cite > span{
     font-style: italic;
     font-size: 10px;
+}
+
+@media screen and (min-width:1024px){
+    #contato{
+        align-items: center;
+    }
 }
 
 footer{
